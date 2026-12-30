@@ -36,6 +36,12 @@ Then open http://localhost:8765.
 - Google reviews: the `GOOGLE_REVIEWS` list in `build.py` (name, stars, when, text), plus `GOOGLE_RATING` and `GOOGLE_COUNT`. Paste more reviews there and rebuild. Both the home slider and the Testimonials page read from it.
 - Product ratings on shop cards: add `rating=5, reviews=4` to a product in `PRODUCTS` to show stars; add `compare=259` to show a strike-through price and a Sale badge.
 
+## Currencies
+
+- The header currency picker (SGD, MYR, CNY, JPY, EUR, AUD) converts every price on the page. The list is `CURRENCIES` in `build.py`; the conversion is in the "Currency picker" block of `site/js/main.js`.
+- Prices are stored in SGD. Other currencies use the day's rate from frankfurter.dev, cached in the browser for 12 hours, with fallback rates in `main.js`.
+- These are display estimates. Checkout still happens on the existing store in SGD until Stripe is connected.
+
 ## Deploying
 
 `vercel.json` tells Vercel to serve the `site/` folder with no build step. Pushing to `main` redeploys.
@@ -45,4 +51,4 @@ Then open http://localhost:8765.
 - "Add to cart" links to the matching product page on the existing Wix store, so checkout keeps working until the new site gets its own cart.
 - The contact form opens the visitor's email client addressed to wellnergie@gmail.com. Swap it for a form service (Formspree, Netlify Forms, etc.) when hosting.
 - Fonts are loaded from Google Fonts: Outfit (headlines), Roboto (body, the Colantotte font), Instrument Serif (italic accents).
-- Colours: white page, very dark maroon (`--maroon` in `style.css`) for the hero, header text, headings, the technology callout and the footer.
+- Colours: white page, dark maroon `#240c11` (`--maroon` in `style.css`) for the logo, header text, headings, the hero panel, the technology callout and the footer. Flat colour only, no gradients.

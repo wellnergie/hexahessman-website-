@@ -264,7 +264,7 @@ def google_reviews(rel=""):
   <div class="marquee" data-marquee><div class="marquee-track">{cards}</div></div>
 </section>"""
 
-PRELOADER = '''<div class="preloader" aria-hidden="true"><div class="pl-lockup"><img class="pl-mark" src="assets/logo/mark-dark.png" alt=""><span class="pl-word"><i style="--k:0">W</i><i style="--k:1">E</i><i style="--k:2">L</i><i style="--k:3">L</i><i style="--k:4">N</i><i style="--k:5">E</i><i style="--k:6">R</i><i style="--k:7">G</i><i style="--k:8">I</i><i style="--k:9">E</i></span></div></div>'''
+PRELOADER = '''<div class="preloader" aria-hidden="true"><div class="pl-lockup"><img class="pl-mark" src="assets/logo/mark-maroon.png" alt=""><span class="pl-word"><i style="--k:0">W</i><i style="--k:1">E</i><i style="--k:2">L</i><i style="--k:3">L</i><i style="--k:4">N</i><i style="--k:5">E</i><i style="--k:6">R</i><i style="--k:7">G</i><i style="--k:8">I</i><i style="--k:9">E</i></span></div></div>'''
 
 def social_icons(cls="", rel=""):
     items = ""
@@ -281,7 +281,8 @@ def payment_icons(rel=""):
 def esc(s): return html.escape(s, quote=True)
 def act(c): return ' class="is-active"' if c else ""
 def img(p, i, rel=""): return f"{rel}{IMAGES[p['slug']][i]}"
-def price(p): return f"SGD {p['price']:.2f}"
+def money(v): return f'<span class="money" data-sgd="{v}">SGD {v:.2f}</span>'
+def price(p): return money(p["price"])
 
 # ----------------------------------------------------------------------------
 # Shared chrome
@@ -290,6 +291,19 @@ ICON_SEARCH = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="
 ICON_BAG = '<svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'
 ICON_MENU = '<svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+# Currencies shoppers can view prices in. SGD is the store currency.
+CURRENCIES = [("SGD", "Singapore Dollar"), ("MYR", "Malaysian Ringgit"), ("CNY", "Chinese Yuan"),
+              ("JPY", "Japanese Yen"), ("EUR", "Euro"), ("AUD", "Australian Dollar")]
+CURRENCY_PICKER = ('<div class="currency"><button class="currency-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose currency">'
+                   '<span data-currency-label>SGD</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>'
+                   '<div class="currency-menu" role="menu">'
+                   + "".join(f'<button type="button" role="menuitem" data-currency="{c}"><b>{c}</b>{n}</button>' for c, n in CURRENCIES)
+                   + '</div></div>')
+FX_NOTE = '<p class="fx-note" data-fx-note hidden></p>'
+
+# AI Convo chat widget (bottom-right chat bubble on every page)
+CHAT_WIDGET = '<script src="https://aiconvo.sg/w.js" data-bot="7f5d815b-0841-4c09-b793-cea9415b3cf3"></script>'
 
 NAV = [("Home", "index.html"), ("Technology", "technology.html"), ("Shop", "shop.html"), ("About Us", "about.html")]
 
@@ -315,13 +329,13 @@ def header(rel, active, light=False):
 <header class="site-header{' is-light' if light else ''}">
   <div class="wrap">
     <a class="brand" href="{rel}index.html" aria-label="Wellnergie home">
-      <img class="logo-white" src="{rel}assets/logo/mark-white.png" alt="">
-      <img class="logo-dark" src="{rel}assets/logo/mark-dark.png" alt="">
+      <img src="{rel}assets/logo/mark-maroon.png" alt="">
       <span class="brand-word">Wellnergie</span>
     </a>
     <nav class="nav" aria-label="Primary">{links}</nav>
     <div class="header-tools">
-      <a href="{rel}shop.html" aria-label="Search products">{ICON_SEARCH}</a>
+      {CURRENCY_PICKER}
+      <a class="tool-search" href="{rel}shop.html" aria-label="Search products">{ICON_SEARCH}</a>
       <a href="{WIX}/cart-page" aria-label="Cart" target="_blank" rel="noopener">{ICON_BAG}</a>
       <button class="menu-toggle" aria-label="Open menu">{ICON_MENU}</button>
     </div>
@@ -336,11 +350,15 @@ def footer(rel):
     return f"""
 <footer class="site-footer">
   <div class="wrap">
+    <div class="footer-brand">
+      <a class="brand" href="{rel}index.html" aria-label="Wellnergie home"><img src="{rel}assets/logo/mark-white.png" alt=""><span class="brand-word">Wellnergie</span></a>
+      <p class="tagline">Greatest Gift of Health.</p>
+    </div>
     <div class="footer-top">
-      <div>
-        <a class="brand" href="{rel}index.html"><img src="{rel}assets/logo/logo-white.png" alt="Wellnergie"></a>
-        <p class="tagline">Greatest Gift of Health.</p>
-        <p style="margin-top:18px;font-size:14px">A'POSH BIZHUB, 1 Yishun Industrial Street 1, #05-29,<br>Singapore 768160</p>
+      <div class="col">
+        <h4>Visit Us</h4>
+        <p>1 Yishun Industrial Street 1<br>A'posh Bizhub #05-29<br>Singapore 768160</p>
+        <p><a href="tel:+6588791727">+65 8879 1727</a><br><a href="mailto:wellnergie@gmail.com">wellnergie@gmail.com</a></p>
       </div>
       <div class="col">
         <h4>Explore</h4>
@@ -356,14 +374,14 @@ def footer(rel):
       <div class="col">
         <h4>Follow Us</h4>
         {social_icons("on-dark", rel)}
-        <ul style="margin-top:18px">
+        <ul>
           <li><a href="https://shopee.sg/wellnergie" target="_blank" rel="noopener">Shop on Shopee</a></li>
           <li><a href="https://www.lazada.sg/shop/wellnergie-sg" target="_blank" rel="noopener">Shop on Lazada</a></li>
         </ul>
       </div>
       <div class="col">
         <h4>New to Wellnergie?</h4>
-        <p style="font-size:14px">Enter your email below to receive the latest updates on our new collections and product launches!</p>
+        <p>Enter your email below to receive the latest updates on our new collections and product launches!</p>
         <form class="newsletter">
           <input type="email" placeholder="Email address" required aria-label="Email address">
           <button class="btn" type="submit">Join</button>
@@ -378,6 +396,7 @@ def footer(rel):
   </div>
 </footer>
 <script src="{rel}js/main.js?v={ASSET_VER}"></script>
+{CHAT_WIDGET}
 </body></html>"""
 
 def card_title(p):
@@ -395,7 +414,7 @@ def product_card(p, rel=""):
         rating = f'<div class="rating">{stars(p["rating"])}<span>{p["reviews"]} review{"s" if p["reviews"] != 1 else ""}</span></div>'
     else:
         rating = f'<div class="rating">{stars(5)}<span>{GOOGLE_RATING} (Google)</span></div>'
-    cmp_html = f'<s>SGD {p["compare"]:.2f}</s>' if p.get("compare") else ""
+    cmp_html = f'<s>{money(p["compare"])}</s>' if p.get("compare") else ""
     return f"""<a class="product-card reveal" href="{rel}product/{p['slug']}.html" data-cat="{p['cat']}" data-images="{'|'.join(rel + s for s in seq)}">
   <div class="thumb">{badge}<img src="{rel}{seq[0]}" alt="{esc(p['name'])}" loading="lazy"><span class="dots">{dots}</span></div>
   <div class="info">
@@ -411,15 +430,15 @@ def product_card(p, rel=""):
 # ----------------------------------------------------------------------------
 def page_home():
     slides = [
-        dict(img="assets/hero/hero-weband.jpg", pos="72% 40%", eyebrow="WeBand Collection",
+        dict(img="assets/hero/hero-weband.jpg", pos="90% 35%", eyebrow="WeBand Collection",
              h1="Wellness<br>Refined", accent="Made for movement",
              lede="",
              cta=("Discover our technology", "technology.html")),
-        dict(img="assets/hero/hero-wetube.jpg", pos="70% 40%", eyebrow="WeTube Signature",
+        dict(img="assets/hero/hero-wetube.jpg", pos="82% 30%", eyebrow="WeTube Signature",
              h1="Greatest Gift<br>of Health", accent="Wellness + Energy",
              lede="",
              cta=("Explore WeTube", "product/wetube.html")),
-        dict(img="assets/hero/hero-wespec.jpg", pos="72% 40%", eyebrow="WeSpec Glasses",
+        dict(img="assets/hero/hero-wespec.jpg", pos="74% 30%", eyebrow="WeSpec Glasses",
              h1="Wellness for<br>Every Generation", accent="Greatest Gift of Health",
              lede="",
              cta=("Explore WeSpec", "product/wespec.html")),
@@ -554,13 +573,15 @@ def page_shop():
 </section>
 <section id="weband" class="section shop-area" style="padding-top:0">
   <div class="wrap">
-    <div class="chips" style="margin-bottom:30px">
+    <div class="chips">
       <button class="is-active" data-filter="all">All</button>
       <button data-filter="weband">WeBand</button>
       <button data-filter="wetube">WeTube</button>
       <button data-filter="wespec">WeSpec</button>
       <button data-filter="wellness">Wellness</button>
     </div>
+    {FX_NOTE}
+    <div style="height:30px"></div>
     <div class="grid">{cards}</div>
   </div>
 </section>
@@ -588,7 +609,7 @@ def page_product(p):
         related += [q for q in PRODUCTS if q["slug"] != p["slug"] and q not in related][:4 - len(related)]
     rel_cards = "\n".join(product_card(q, rel) for q in related)
     buy = f"{WIX}/product-page/{WIX_SLUG[p['slug']]}"
-    cmp_html = f'<s>SGD {p["compare"]:.2f}</s>' if p.get("compare") else ""
+    cmp_html = f'<s>{money(p["compare"])}</s>' if p.get("compare") else ""
     return head(p["name"], rel, p["short"]) + "<body>" + header(rel, "Shop", light=True) + f"""
 <section class="wrap product-layout">
   <div class="gallery">
@@ -603,7 +624,8 @@ def page_product(p):
     <div class="breadcrumb"><a href="{rel}index.html">Home</a><span>/</span><a href="{rel}shop.html">Shop</a><span>/</span><span>{p['cat_label']}</span></div>
     <div class="vendor">Wellnergie{' · ' + p['badge'] if p['badge'] else ''}</div>
     <h1 class="h1">{esc(card_title(p))}</h1>
-    <div class="price">{cmp_html}<span>{price(p)}</span></div>
+    <div class="price">{cmp_html}{price(p)}</div>
+    {FX_NOTE}
     <a class="rating" href="{GOOGLE_MAPS_URL}" target="_blank" rel="noopener">{stars(5)}<span>{GOOGLE_RATING} · {GOOGLE_COUNT} Google reviews</span></a>
     <p class="short">{esc(p['short'])}</p>
     {opts}

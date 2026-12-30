@@ -13,6 +13,78 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* ---------- Currency picker ----------
+     Prices are stored in SGD (data-sgd). Other currencies are shown at the
+     day's exchange rate. FALLBACK is used until live rates arrive, or if the
+     rate service cannot be reached. */
+  (function () {
+    const pickers = Array.from(document.querySelectorAll(".currency"));
+    const prices = Array.from(document.querySelectorAll(".money[data-sgd]"));
+    if (!pickers.length) return;
+    const NAMES = { SGD: "Singapore dollars", MYR: "Malaysian ringgit", CNY: "Chinese yuan", JPY: "Japanese yen", EUR: "euros", AUD: "Australian dollars" };
+    const FALLBACK = { SGD: 1, MYR: 3.2005, CNY: 5.1609, JPY: 123.8, EUR: 0.70998, AUD: 1.1646 }; // 1 Dec 2026
+    const RATES_URL = "https://api.frankfurter.dev/v1/latest?base=SGD&symbols=MYR,CNY,JPY,EUR,AUD";
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+    };
+    let rates = Object.assign({}, FALLBACK);
+    let current = store.get("wn-currency");
+    if (!NAMES[current]) current = "SGD";
+
+    function format(sgd, cur) {
+      const digits = cur === "JPY" ? 0 : 2;
+      const n = sgd * (rates[cur] || 1);
+      return cur + " " + n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+    function render() {
+      prices.forEach(el => { el.textContent = format(parseFloat(el.dataset.sgd), current); });
+      pickers.forEach(pk => {
+        pk.querySelector("[data-currency-label]").textContent = current;
+        pk.querySelectorAll("[data-currency]").forEach(b => b.classList.toggle("is-active", b.dataset.currency === current));
+      });
+      document.querySelectorAll("[data-fx-note]").forEach(note => {
+        note.hidden = current === "SGD";
+        note.textContent = "Prices in " + NAMES[current] + " are estimates at today's exchange rate. Checkout is charged in SGD.";
+      });
+    }
+    function close(pk) { pk.classList.remove("is-open"); pk.querySelector(".currency-btn").setAttribute("aria-expanded", "false"); }
+
+    pickers.forEach(pk => {
+      const btn = pk.querySelector(".currency-btn");
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const open = pk.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      pk.querySelectorAll("[data-currency]").forEach(b => b.addEventListener("click", () => {
+        current = b.dataset.currency;
+        store.set("wn-currency", current);
+        render();
+        close(pk);
+      }));
+    });
+    document.addEventListener("click", e => pickers.forEach(pk => { if (!pk.contains(e.target)) close(pk); }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") pickers.forEach(close); });
+
+    // Live rates, cached for 12 hours
+    let cached = null;
+    try { cached = JSON.parse(store.get("wn-rates") || "null"); } catch (e) { cached = null; }
+    if (cached && cached.rates && Date.now() - cached.at < 12 * 3600 * 1000) {
+      rates = Object.assign({}, FALLBACK, cached.rates);
+    } else if (window.fetch) {
+      fetch(RATES_URL).then(r => r.ok ? r.json() : null).then(d => {
+        if (!d || !d.rates) return;
+        const clean = {};
+        Object.keys(FALLBACK).forEach(c => { if (typeof d.rates[c] === "number" && d.rates[c] > 0) clean[c] = d.rates[c]; });
+        rates = Object.assign({}, FALLBACK, clean);
+        store.set("wn-rates", JSON.stringify({ at: Date.now(), rates: clean }));
+        render();
+      }).catch(() => { /* keep fallback rates */ });
+    }
+    render();
+  })();
+
   /* ---------- Mobile drawer ---------- */
   const drawer = document.querySelector(".nav-drawer");
   const toggle = document.querySelector(".menu-toggle");
