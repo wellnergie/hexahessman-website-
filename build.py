@@ -508,7 +508,7 @@ def product_card(p, rel=""):
 # ----------------------------------------------------------------------------
 def page_home():
     slides = [
-        dict(img="assets/gen/hero-band.jpg", img_m="assets/gen/hero-band-m.jpg", theme="dark", pos="100% 50%", pos_m="50% 50%",
+        dict(img="assets/gen/hero-band-169.jpg", img_m="assets/gen/hero-band-m.jpg", video="assets/gen/hero-band.mp4", theme="dark", pos="100% 50%", pos_m="50% 50%",
              eyebrow="WeBand Collection", h1="Wellness, refined.", sub="Made for movement.",
              cta=("Shop WeBand", "shop.html#weband"), cta2=("Discover our technology", "technology.html")),
         dict(img="assets/gen/hero-tube.jpg", theme="light", pos="100% 50%", pos_m="74% 50%",
@@ -527,9 +527,11 @@ def page_home():
         source = f'<source media="(max-width: 900px)" srcset="{s["img_m"]}">' if s.get("img_m") else ""
         sub = f'<p class="hero-sub">{s["sub"]}</p>' if s["sub"] else ""
         cta2 = f'<a class="btn btn-ghost" href="{s["cta2"][1]}">{s["cta2"][0]}</a>' if s["cta2"] else ""
+        # Optional intro film: plays once on desktop, then the still (same framing) takes over
+        video = f'<video class="slide-video" muted playsinline preload="none" data-src="{s["video"]}" aria-hidden="true"></video>' if s.get("video") else ""
         slides_html += f"""
-  <div class="slide is-{s['theme']}{' is-active' if k == 0 else ''}" data-theme="{s['theme']}" style="--pos:{s['pos']};--pos-m:{s['pos_m']}">
-    <div class="slide-bg"><picture>{source}<img src="{s['img']}" alt="" {load}></picture></div>
+  <div class="slide is-{s['theme']}{' has-video' if video else ''}{' is-active' if k == 0 else ''}" data-theme="{s['theme']}" style="--pos:{s['pos']};--pos-m:{s['pos_m']}">
+    <div class="slide-bg">{video}<picture>{source}<img src="{s['img']}" alt="" {load}></picture></div>
     <div class="slide-content"><div class="inner">
       <span class="eyebrow">{s['eyebrow']}</span>
       <h1 class="display">{s['h1']}</h1>

@@ -112,12 +112,48 @@
       dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
       hero.classList.toggle("on-light", slides[i].dataset.theme === "light");   // dots and arrows follow the photo
     }
-    function start() { stop(); timer = setInterval(() => go(i + 1), INTERVAL); }
+    let hold = false;   // true while the intro film plays: the slider waits for it
+    function start() { stop(); if (hold) return; timer = setInterval(() => go(i + 1), INTERVAL); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
 
-    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); start(); }));
-    prev && prev.addEventListener("click", () => { go(i - 1); start(); });
-    next && next.addEventListener("click", () => { go(i + 1); start(); });
+    /* Intro film on the first slide (desktop only): play once, then hand over to the still */
+    const film = slides[0].querySelector("video[data-src]");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saver = navigator.connection && navigator.connection.saveData;
+    let endFilm = () => {};
+    if (film && !calm && !saver && window.matchMedia("(min-width: 901px)").matches) {
+      const slide = slides[0];
+      const wait = document.body.classList.contains("has-preloader") ? 2300 : 0;
+      const t0 = performance.now();
+      let done = false, giveUp = null;
+      hold = true;
+      slide.classList.add("video-wait");
+      endFilm = () => {
+        if (done) return;
+        done = true; hold = false;
+        clearTimeout(giveUp);
+        slide.classList.remove("video-wait", "video-on");   // still fades in over the last frame
+        setTimeout(() => { film.pause(); film.remove(); }, 1100);
+      };
+      const play = () => {
+        if (done) return;
+        clearTimeout(giveUp);
+        const p = film.play();
+        slide.classList.add("video-on");
+        slide.classList.remove("video-wait");
+        if (p && p.catch) p.catch(() => { endFilm(); start(); });
+      };
+      film.addEventListener("canplaythrough", () => setTimeout(play, Math.max(0, wait - (performance.now() - t0))), { once: true });
+      film.addEventListener("ended", () => { endFilm(); start(); });
+      film.addEventListener("error", () => { endFilm(); start(); });
+      giveUp = setTimeout(() => { endFilm(); start(); }, wait + 4000);   // slow connection: show the still instead
+      film.src = film.dataset.src;
+      film.load();
+    }
+
+    dots.forEach((d, k) => d.addEventListener("click", () => { endFilm(); go(k); start(); }));
+    prev && prev.addEventListener("click", () => { endFilm(); go(i - 1); start(); });
+    next && next.addEventListener("click", () => { endFilm(); go(i + 1); start(); });
     hero.addEventListener("mouseenter", stop);
     hero.addEventListener("mouseleave", start);
 
@@ -127,12 +163,12 @@
     hero.addEventListener("touchend", e => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 50) { go(dx < 0 ? i + 1 : i - 1); start(); }
+      if (Math.abs(dx) > 50) { endFilm(); go(dx < 0 ? i + 1 : i - 1); start(); }
       x0 = null;
     });
     document.addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft") { go(i - 1); start(); }
-      if (e.key === "ArrowRight") { go(i + 1); start(); }
+      if (e.key === "ArrowLeft") { endFilm(); go(i - 1); start(); }
+      if (e.key === "ArrowRight") { endFilm(); go(i + 1); start(); }
     });
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
     go(0);

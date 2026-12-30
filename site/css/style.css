@@ -181,7 +181,7 @@ p { margin: 0; }
 .hero-nav { position: absolute; z-index: 3; left: clamp(26px, 6vw, 96px); right: 96px; bottom: 28px; display: flex; align-items: center; justify-content: flex-start; gap: 22px; pointer-events: none; color: var(--white); transition: color .5s; }
 .hero.on-light .hero-nav { color: var(--maroon); }
 .hero-dots { display: flex; gap: 8px; pointer-events: auto; }
-.hero-dots button { width: 8px; height: 8px; border: 0; border-radius: 999px; background: currentColor; opacity: .35; padding: 0; transition: opacity .3s, width .3s; }
+.hero-dots button { color: inherit; width: 8px; height: 8px; border: 0; border-radius: 999px; background: currentColor; opacity: .35; padding: 0; transition: opacity .3s, width .3s; }
 .hero-dots button.is-active { opacity: 1; width: 30px; }
 .hero-arrows { display: flex; gap: 8px; pointer-events: auto; order: -1; }
 .hero-arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; display: grid; place-items: center; opacity: .8; transition: opacity .25s, background .25s; }
@@ -817,3 +817,11 @@ p { margin: 0; }
   .faq-panel summary { font-size: 16px; }
   .accordion .body { padding-right: 8px; font-size: 15px; }
 }
+
+/* Hero intro film: plays once over the first slide, then the still fades in on top */
+.slide-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 100% 50%); opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.slide.has-video .slide-bg picture { position: relative; z-index: 1; }
+.slide.has-video .slide-bg img { transform: none; transition: opacity 1s ease; }
+.slide.video-wait .slide-bg img, .slide.video-on .slide-bg img { opacity: 0; }
+.slide.video-on .slide-video { opacity: 1; }
+@media (max-width: 900px) { .slide-video { display: none; } }
