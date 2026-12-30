@@ -8,8 +8,8 @@
 <link rel="icon" href="assets/logo/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1798619615">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1798625280">
 </head><body class="has-hero has-preloader"><div class="preloader" aria-hidden="true"><div class="pl-lockup"><img class="pl-mark" src="assets/logo/mark-maroon.png" alt=""><span class="pl-word"><i style="--k:0">W</i><i style="--k:1">E</i><i style="--k:2">L</i><i style="--k:3">L</i><i style="--k:4">N</i><i style="--k:5">E</i><i style="--k:6">R</i><i style="--k:7">G</i><i style="--k:8">I</i><i style="--k:9">E</i></span></div></div>
 <header class="site-header">
   <div class="wrap">
@@ -22,6 +22,7 @@
       <div class="currency"><button class="currency-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose currency"><span data-currency-label>SGD</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="currency-menu" role="menu"><button type="button" role="menuitem" data-currency="SGD"><b>SGD</b>Singapore Dollar</button><button type="button" role="menuitem" data-currency="MYR"><b>MYR</b>Malaysian Ringgit</button><button type="button" role="menuitem" data-currency="CNY"><b>CNY</b>Chinese Yuan</button><button type="button" role="menuitem" data-currency="JPY"><b>JPY</b>Japanese Yen</button><button type="button" role="menuitem" data-currency="EUR"><b>EUR</b>Euro</button><button type="button" role="menuitem" data-currency="AUD"><b>AUD</b>Australian Dollar</button></div></div>
       <a class="tool-search" href="shop.html" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
       <a href="https://www.wellnergie.com/cart-page" aria-label="Cart" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+      <a class="btn btn-solid btn-sm header-cta" href="shop.html">Buy now</a>
       <button class="menu-toggle" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </div>
   </div>
@@ -32,35 +33,44 @@
 </div>
 <section class="hero" aria-roledescription="carousel">
   
-  <div class="slide is-active" style="--pos:90% 35%">
-    <div class="slide-bg"><img src="assets/hero/hero-weband.jpg" alt="" fetchpriority="high"></div>
-    <div class="slide-content"><div class="wrap"><div class="inner">
+  <div class="slide is-dark is-active" data-theme="dark" style="--pos:100% 50%;--pos-m:50% 50%">
+    <div class="slide-bg"><picture><source media="(max-width: 900px)" srcset="assets/gen/hero-band-m.jpg"><img src="assets/gen/hero-band.jpg" alt="" fetchpriority="high"></picture></div>
+    <div class="slide-content"><div class="inner">
       <span class="eyebrow">WeBand Collection</span>
-      <h1 class="display">Wellness<br>Refined</h1>
-      <span class="accent">Made for movement</span>
-      <a class="btn btn-light btn-lg" href="technology.html">Discover our technology</a>
-    </div></div></div>
+      <h1 class="display">Wellness, refined.</h1>
+      <p class="hero-sub">Made for movement.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="shop.html#weband">Shop WeBand</a><a class="btn btn-ghost" href="technology.html">Discover our technology</a></div>
+    </div></div>
   </div>
-  <div class="slide" style="--pos:82% 30%">
-    <div class="slide-bg"><img src="assets/hero/hero-wetube.jpg" alt="" loading="lazy"></div>
-    <div class="slide-content"><div class="wrap"><div class="inner">
+  <div class="slide is-light" data-theme="light" style="--pos:100% 50%;--pos-m:74% 50%">
+    <div class="slide-bg"><picture><img src="assets/gen/hero-tube.jpg" alt="" loading="lazy"></picture></div>
+    <div class="slide-content"><div class="inner">
       <span class="eyebrow">WeTube Signature</span>
-      <h1 class="display">Greatest Gift<br>of Health</h1>
-      <span class="accent">Wellness + Energy</span>
-      <a class="btn btn-light btn-lg" href="product/wetube.html">Explore WeTube</a>
-    </div></div></div>
+      <h1 class="display">Greatest gift of health.</h1>
+      <p class="hero-sub">Wellness + Energy.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="product/wetube.html">Explore WeTube</a></div>
+    </div></div>
   </div>
-  <div class="slide" style="--pos:74% 30%">
-    <div class="slide-bg"><img src="assets/hero/hero-wespec.jpg" alt="" loading="lazy"></div>
-    <div class="slide-content"><div class="wrap"><div class="inner">
+  <div class="slide is-dark" data-theme="dark" style="--pos:100% 60%;--pos-m:66% 60%">
+    <div class="slide-bg"><picture><img src="assets/gen/hero-spec.jpg" alt="" loading="lazy"></picture></div>
+    <div class="slide-content"><div class="inner">
       <span class="eyebrow">WeSpec Glasses</span>
-      <h1 class="display">Wellness for<br>Every Generation</h1>
-      <span class="accent">Greatest Gift of Health</span>
-      <a class="btn btn-light btn-lg" href="product/wespec.html">Explore WeSpec</a>
-    </div></div></div>
+      <h1 class="display">Wellness for every generation.</h1>
+      <p class="hero-sub">Greatest Gift of Health.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="product/wespec.html">Explore WeSpec</a></div>
+    </div></div>
   </div>
-  <div class="hero-nav wrap">
-    <div class="hero-dots"><button aria-label="Go to slide 1" class="is-active"></button><button aria-label="Go to slide 2"></button><button aria-label="Go to slide 3"></button></div>
+  <div class="slide is-light" data-theme="light" style="--pos:100% 30%;--pos-m:80% 30%">
+    <div class="slide-bg"><picture><img src="assets/hero/hero-weband.jpg" alt="" loading="lazy"></picture></div>
+    <div class="slide-content"><div class="inner">
+      <span class="eyebrow">Wellnergie Wave Technology</span>
+      <h1 class="display">One technology. Three generations.</h1>
+      
+      <div class="hero-actions"><a class="btn btn-primary" href="technology.html">Discover our technology</a></div>
+    </div></div>
+  </div>
+  <div class="hero-nav">
+    <div class="hero-dots"><button aria-label="Go to slide 1" class="is-active"></button><button aria-label="Go to slide 2"></button><button aria-label="Go to slide 3"></button><button aria-label="Go to slide 4"></button></div>
     <div class="hero-arrows">
       <button class="hero-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="hero-next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -68,21 +78,33 @@
   </div>
 </section>
 
-
 <section class="section">
   <div class="wrap statement wide reveal">
+    <span class="eyebrow">Our story</span>
     <h2 class="h2">Born from a simple wish to give the gift of better health.</h2>
     <p class="lede">Wellnergie was born from a simple wish to give the gift of better health to the people we love.</p>
-    <p class="lede" style="margin-top:14px">Founded in Singapore in 2019, Wellnergie is a wellness technology company built on over 20 years of research, experimentation and technological development.</p>
-    <p class="lede" style="margin-top:14px">Our journey began with a vision to explore natural therapy through the fusion of carefully selected natural materials and innovative energy based technology, creating thoughtful wellness solutions designed for everyday life.</p>
-    <p class="lede" style="margin-top:14px">At the heart of our work is Wellnergie Wave Technology, our proprietary technology developed to transfer energy waves through our products and support the body's natural wellbeing.</p>
-    <a class="btn" style="margin-top:32px" href="about.html">Our story</a>
+    <p class="lede">Founded in Singapore in 2019, Wellnergie is a wellness technology company built on over 20 years of research, experimentation and technological development.</p>
+    <p class="lede">Our journey began with a vision to explore natural therapy through the fusion of carefully selected natural materials and innovative energy based technology, creating thoughtful wellness solutions designed for everyday life.</p>
+    <p class="lede">At the heart of our work is Wellnergie Wave Technology, our proprietary technology developed to transfer energy waves through our products and support the body's natural wellbeing.</p>
+    <a class="btn btn-solid" style="margin-top:34px" href="about.html">Our story</a>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="scrub" data-scrub>
+  <div class="scrub-card">
+    <div class="scrub-media"><img src="assets/gen/band-pedestal.jpg" alt="WeBand Luxury in blue with a brushed rose gold plate" loading="lazy"></div>
+    <div class="scrub-body">
+      <span class="eyebrow">WeBand Luxury</span>
+      <h2 class="display">Beyond just gold and silver.</h2>
+      <p>Infused with energy through negative ions.</p>
+      <div class="hero-actions"><a class="btn btn-solid" href="product/weband-luxury.html">Buy now</a><a class="btn btn-soft" href="shop.html#weband">Explore</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><div><h2 class="h2">Our Products</h2></div></div>
+    <div class="section-head reveal"><div><span class="eyebrow">Shop</span><h2 class="h2">Our Products</h2></div><a class="link-arrow" href="shop.html">All products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="grid grid-big"><a class="product-card reveal" href="product/wetube.html" data-cat="wetube" data-images="assets/products/wetube/02.jpg|assets/products/wetube/00.jpg|assets/products/wetube/01.jpg|assets/products/wetube/03.jpg|assets/products/wetube/04.jpg|assets/products/wetube/05.jpg|assets/products/wetube/06.jpg">
   <div class="thumb"><img src="assets/products/wetube/02.jpg" alt="WeTube Signature" loading="lazy"><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="info">
@@ -158,71 +180,47 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap split reveal">
-    <div class="split-media contain"><img src="assets/products/wetube/02.jpg" alt="WeTube" loading="lazy"></div>
-    <div class="split-body">
-      <span class="eyebrow">WeTube</span>
-      <h2 class="h2">Our flagship, <span class="accent">refined.</span></h2>
-      <p class="lede">Our flagship product, WeTube channels the power of anions to cleanse water, turning it from harmful acidic water to clean, detoxified alkaline water. It is also infused with Wellnergie wave, to reduce discomfort, improve sleep quality, block electromagnetic waves, and more.</p>
-      <a class="btn" href="product/wetube.html">Shop WeTube</a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap split reverse reveal">
-    <div class="split-media"><img src="assets/hero/card-wrist.jpg" alt="WeBand" loading="lazy"></div>
-    <div class="split-body">
-      <span class="eyebrow">WeBand</span>
-      <h2 class="h2">Beyond just gold <span class="accent">and silver.</span></h2>
-      <p class="lede">Beyond just gold and silver, Wellnergie WeBand is wellness &amp; health. Infused with energy through negative ions, the WeBand strengthens blood circulation, eliminating fatigue &amp; improving immunity.</p>
-      <p class="lede">The WeBand can increase strength by up to 35%, and improve endurance by up to 60%, and blocks harmful electromagnetic waves from phones &amp; appliances.</p>
-      <a class="btn" href="shop.html#weband">Shop WeBand</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap wave-callout reveal">
-    <div>
-      <span class="eyebrow" style="color:var(--gold-soft)">Our Technology</span>
-      <h2 class="h2" style="margin:12px 0 18px">How <span class="accent">Wellnergie Wave</span> works.</h2>
+<section class="tech is-dark">
+  <div class="wrap">
+    <div class="tech-head reveal">
+      <span class="eyebrow">Our Technology</span>
+      <h2 class="h2">How Wellnergie Wave works.</h2>
       <p>Wellnergie Wave Technology is designed to enable our products to transfer energy waves toward the body during use.</p>
-      <p style="margin-top:12px">The wave is designed to interact within an effective range of approximately 12 to 15 cm from the material, allowing the product and the body to remain connected without requiring direct contact in every application.</p>
-      <a class="btn-pill light" style="margin-top:28px" href="technology.html">Discover our technology <span>›</span></a>
+      <p>The wave is designed to interact within an effective range of approximately 12 to 15 cm from the material, allowing the product and the body to remain connected without requiring direct contact in every application.</p>
+      <a class="btn btn-primary" style="margin-top:30px" href="technology.html">Discover our technology</a>
     </div>
-    <ul>
-      <li>Over 20 years of research, experimentation and technological development</li>
-      <li>Materials science, physics and chemistry with carefully selected natural mineral materials</li>
-      <li>Proprietary process to create specific energy characteristics</li>
-      <li>Effective range of approximately 12 to 15 cm from the material</li>
-      <li>Designed to support blood circulation and everyday physical wellbeing, including strength, flexibility and vitality</li>
-    </ul>
+    <ul class="feature-grid "><li class="reveal" style="--d:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>20 years of research</h3><p>Over 20 years of research, experimentation and technological development.</p></li><li class="reveal" style="--d:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg><h3>Natural minerals</h3><p>Materials science, physics and chemistry with carefully selected natural mineral materials.</p></li><li class="reveal" style="--d:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/></svg><h3>Proprietary process</h3><p>A proprietary process to create specific energy characteristics.</p></li><li class="reveal" style="--d:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><h3>12 to 15 cm range</h3><p>An effective range of approximately 12 to 15 cm from the material.</p></li><li class="reveal" style="--d:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"/></svg><h3>Everyday wellbeing</h3><p>Designed to support blood circulation and everyday physical wellbeing, including strength, flexibility and vitality.</p></li><li class="reveal" style="--d:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="14" r="2"/><path d="M3 19c0-3 2-5 4-5M21 19c0-3-2-5-4-5M9 21c0-2 1.3-3.5 3-3.5s3 1.5 3 3.5"/></svg><h3>Three generations</h3><p>Suitable for everyday wellness across three generations of the family.</p></li></ul>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section float-section">
+  <div class="wrap float-wrap" data-float>
+    <span class="float-pic p1" style="--s:.18"><img src="assets/hero/hero-weband.jpg" alt="" loading="lazy" style="object-position:78% 30%"></span>
+    <span class="float-pic p2" style="--s:-.12"><img src="assets/hero/hero-wetube.jpg" alt="" loading="lazy" style="object-position:76% 30%"></span>
+    <span class="float-pic p3" style="--s:.1"><img src="assets/gen/band-pedestal.jpg" alt="" loading="lazy" style="object-position:72% 50%"></span>
+    <span class="float-pic p4" style="--s:-.2"><img src="assets/hero/hero-wespec.jpg" alt="" loading="lazy" style="object-position:80% 30%"></span>
+    <span class="float-pic p5" style="--s:.14"><img src="assets/gen/hero-tube.jpg" alt="" loading="lazy" style="object-position:72% 50%"></span>
+    <div class="statement reveal">
+      <h2 class="h2">One technology. Three generations.<span class="accent">Greatest Gift of Health</span></h2>
+      <p class="lede">Health and wellbeing matter at every age. Wellnergie products are designed to be suitable for everyday wellness across three generations of the family, from younger adults to parents and grandparents.</p>
+      <p class="lede">We believe wellness should be something families can share. Everyone deserves the opportunity to feel their best and enjoy daily life with greater comfort and vitality.</p>
+      <p class="accent-line">To live well, feel well and enjoy more of life together.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section results-block">
   <div class="wrap statement reveal">
     <h2 class="h2">Real results. Experience it.</h2>
-    <a class="btn-pill" style="margin-top:28px" href="testimonials.html">Watch testimonials <span>›</span></a>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap statement wide reveal">
-    <h2 class="h2">One technology. Three generations.<br><span class="accent">Greatest Gift of Health</span></h2>
-    <p class="lede">Health and wellbeing matter at every age. Wellnergie products are designed to be suitable for everyday wellness across three generations of the family, from younger adults to parents and grandparents.</p>
-    <p class="lede" style="margin-top:14px">We believe wellness should be something families can share. Everyone deserves the opportunity to feel their best and enjoy daily life with greater comfort and vitality.</p>
-    <p class="accent-line">To live well, feel well and enjoy more of life together.</p>
+    <a class="btn btn-solid" style="margin-top:8px" href="testimonials.html">Watch testimonials</a>
   </div>
 </section>
 
 <section class="section contact-block">
   <div class="wrap statement reveal">
-    <h2 class="h3 contact-title">Contact Us</h2>
-    <p class="lede" style="margin-inline:auto;text-align:center">For product inquiries, partnership opportunities,<br>or general questions, please contact us using the form below.</p>
-    <a class="btn-pill" style="margin-top:28px" href="contact.html">Contact Us <span>›</span></a>
+    <h2 class="h2">Contact Us</h2>
+    <p class="lede">For product inquiries, partnership opportunities, or general questions, please contact us using the form below.</p>
+    <a class="btn btn-solid" style="margin-top:30px" href="contact.html">Contact Us</a>
   </div>
 </section>
 <div class="lightbox" hidden><button class="lightbox-close" aria-label="Close video">Close ×</button><div class="lightbox-frame"></div></div>
@@ -274,6 +272,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=1798619615"></script>
+<script src="js/main.js?v=1798625280"></script>
 <script src="https://aiconvo.sg/w.js" data-bot="7f5d815b-0841-4c09-b793-cea9415b3cf3"></script>
 </body></html>

@@ -305,6 +305,83 @@ FX_NOTE = '<p class="fx-note" data-fx-note hidden></p>'
 # AI Convo chat widget (bottom-right chat bubble on every page)
 CHAT_WIDGET = '<script src="https://aiconvo.sg/w.js" data-bot="7f5d815b-0841-4c09-b793-cea9415b3cf3"></script>'
 
+# Line icons (24px grid) for feature lists
+ICONS = {
+    "bolt": '<path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8z"/>',
+    "pulse": '<path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"/>',
+    "shield": '<path d="M12 3l7 3v5c0 4.6-2.9 8.3-7 10-4.1-1.7-7-5.4-7-10V6l7-3z"/>',
+    "drop": '<path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/>',
+    "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+    "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
+    "leaf": '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/>',
+    "ring": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+    "eye": '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "flask": '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',
+    "range": '<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/>',
+    "family": '<circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="14" r="2"/><path d="M3 19c0-3 2-5 4-5M21 19c0-3-2-5-4-5M9 21c0-2 1.3-3.5 3-3.5s3 1.5 3 3.5"/>',
+    "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    "check": '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/>',
+    "feather": '<path d="M20 4c-7 0-12 4-13 12l-3 4"/><path d="M20 4c0 7-4 12-12 13"/><path d="M9 15l6-6"/>',
+}
+
+def icon(name):
+    return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+
+FUNC_ICON_RULES = [
+    ("energy level", "bolt"), ("electromagnetic", "shield"), ("radiation", "shield"), ("free radical", "shield"),
+    ("blood circulation", "pulse"), ("sleep", "moon"), ("water", "drop"), ("chlorine", "drop"), ("ph balance", "drop"),
+    ("moisture", "drop"), ("blue light", "eye"), ("eye", "eye"), ("immun", "heart"), ("self-healing", "heart"),
+    ("discomfort", "heart"), ("pain", "heart"), ("cellular", "spark"), ("vitality", "spark"), ("fatigue", "spark"),
+    ("metabolic", "leaf"), ("antibacterial", "leaf"), ("food grade", "leaf"), ("aging", "clock"), ("far-infrared", "range"),
+]
+def func_icon(text):
+    """Pick the icon that best matches a product function line."""
+    t = text.lower()
+    for key, name in FUNC_ICON_RULES:
+        if key in t:
+            return name
+    return "check"
+
+def feature_grid(items, cls=""):
+    """Ultrahuman-style icon grid: (icon, title, description)."""
+    cells = "".join(
+        f'<li class="reveal" style="--d:{k % 3}">{icon(i)}<h3>{esc(t)}</h3>' + (f'<p>{esc(d)}</p>' if d else '') + '</li>'
+        for k, (i, t, d) in enumerate(items))
+    return f'<ul class="feature-grid {cls}">{cells}</ul>'
+
+def showcase(p, rel, theme, title, sub, lead, stats, look, media_a, media_b, anchor=""):
+    """Product block: two photo tiles on the left, words, numbers and a closer look on the right. Not on the home page at the moment (removed at the client's request)."""
+    stat_html = "".join(f'<div><span class="stat-label">{esc(a)}</span><strong>{esc(n)}</strong><span class="stat-note">{esc(b)}</span></div>' for a, n, b in stats)
+    look_html = "".join(f'<li>{icon(i)}<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for i, t, d in look)
+    href = f"{rel}product/{p['slug']}.html"
+    a_src, a_fit = media_a
+    b_src, b_pos = media_b
+    return f"""
+<section class="showcase is-{theme}"{f' id="{anchor}"' if anchor else ''}>
+  <div class="wrap">
+    <div class="showcase-head reveal">
+      <h2 class="h2">{esc(title)}<span class="accent">{esc(sub)}</span></h2>
+    </div>
+    <div class="showcase-grid">
+      <div class="sc-col">
+        <a class="tile tile-media {a_fit} reveal" href="{href}"><img src="{rel}{a_src}" alt="{esc(p['name'])}" loading="lazy"></a>
+        <a class="tile tile-media cover reveal" href="{href}" style="--d:1"><img src="{rel}{b_src}" alt="" loading="lazy" style="object-position:{b_pos}"></a>
+        <div class="sc-bar reveal">
+          <span class="sc-name">{esc(p['name'])}<small>{price(p)}</small></span>
+          <span class="sc-actions"><a class="btn btn-solid" href="{href}">Buy now</a><a class="btn" href="{href}">Learn more</a></span>
+        </div>
+      </div>
+      <div class="sc-col">
+        <div class="tile tile-text reveal" style="--d:1"><p>{esc(lead)}</p></div>
+        <div class="tile tile-stat reveal" style="--d:1">{stat_html}</div>
+        <div class="tile tile-list reveal" style="--d:2"><span class="mono">A closer look at {esc(title)}</span><ul>{look_html}</ul></div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 NAV = [("Home", "index.html"), ("Technology", "technology.html"), ("Shop", "shop.html"), ("About Us", "about.html")]
 
 def head(title, rel, desc="Wellnergie — Greatest Gift of Health. Founded in Singapore in 2019, a wellness technology company built on Wellnergie Wave Technology: WeTube, WeBand, WeSpec and more."):
@@ -318,7 +395,7 @@ def head(title, rel, desc="Wellnergie — Greatest Gift of Health. Founded in Si
 <link rel="icon" href="{rel}assets/logo/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}css/style.css?v={ASSET_VER}">
 </head>"""
 
@@ -337,6 +414,7 @@ def header(rel, active, light=False):
       {CURRENCY_PICKER}
       <a class="tool-search" href="{rel}shop.html" aria-label="Search products">{ICON_SEARCH}</a>
       <a href="{WIX}/cart-page" aria-label="Cart" target="_blank" rel="noopener">{ICON_BAG}</a>
+      <a class="btn btn-solid btn-sm header-cta" href="{rel}shop.html">Buy now</a>
       <button class="menu-toggle" aria-label="Open menu">{ICON_MENU}</button>
     </div>
   </div>
@@ -430,40 +508,53 @@ def product_card(p, rel=""):
 # ----------------------------------------------------------------------------
 def page_home():
     slides = [
-        dict(img="assets/hero/hero-weband.jpg", pos="90% 35%", eyebrow="WeBand Collection",
-             h1="Wellness<br>Refined", accent="Made for movement",
-             lede="",
-             cta=("Discover our technology", "technology.html")),
-        dict(img="assets/hero/hero-wetube.jpg", pos="82% 30%", eyebrow="WeTube Signature",
-             h1="Greatest Gift<br>of Health", accent="Wellness + Energy",
-             lede="",
-             cta=("Explore WeTube", "product/wetube.html")),
-        dict(img="assets/hero/hero-wespec.jpg", pos="74% 30%", eyebrow="WeSpec Glasses",
-             h1="Wellness for<br>Every Generation", accent="Greatest Gift of Health",
-             lede="",
-             cta=("Explore WeSpec", "product/wespec.html")),
+        dict(img="assets/gen/hero-band.jpg", img_m="assets/gen/hero-band-m.jpg", theme="dark", pos="100% 50%", pos_m="50% 50%",
+             eyebrow="WeBand Collection", h1="Wellness, refined.", sub="Made for movement.",
+             cta=("Shop WeBand", "shop.html#weband"), cta2=("Discover our technology", "technology.html")),
+        dict(img="assets/gen/hero-tube.jpg", theme="light", pos="100% 50%", pos_m="74% 50%",
+             eyebrow="WeTube Signature", h1="Greatest gift of health.", sub="Wellness + Energy.",
+             cta=("Explore WeTube", "product/wetube.html"), cta2=None),
+        dict(img="assets/gen/hero-spec.jpg", theme="dark", pos="100% 60%", pos_m="66% 60%",
+             eyebrow="WeSpec Glasses", h1="Wellness for every generation.", sub="Greatest Gift of Health.",
+             cta=("Explore WeSpec", "product/wespec.html"), cta2=None),
+        dict(img="assets/hero/hero-weband.jpg", theme="light", pos="100% 30%", pos_m="80% 30%",
+             eyebrow="Wellnergie Wave Technology", h1="One technology. Three generations.", sub="",
+             cta=("Discover our technology", "technology.html"), cta2=None),
     ]
     slides_html = ""
     for k, s in enumerate(slides):
+        load = 'fetchpriority="high"' if k == 0 else 'loading="lazy"'
+        source = f'<source media="(max-width: 900px)" srcset="{s["img_m"]}">' if s.get("img_m") else ""
+        sub = f'<p class="hero-sub">{s["sub"]}</p>' if s["sub"] else ""
+        cta2 = f'<a class="btn btn-ghost" href="{s["cta2"][1]}">{s["cta2"][0]}</a>' if s["cta2"] else ""
         slides_html += f"""
-  <div class="slide{' is-active' if k == 0 else ''}" style="--pos:{s['pos']}">
-    <div class="slide-bg"><img src="{s['img']}" alt="" {'fetchpriority="high"' if k == 0 else 'loading="lazy"'}></div>
-    <div class="slide-content"><div class="wrap"><div class="inner">
+  <div class="slide is-{s['theme']}{' is-active' if k == 0 else ''}" data-theme="{s['theme']}" style="--pos:{s['pos']};--pos-m:{s['pos_m']}">
+    <div class="slide-bg"><picture>{source}<img src="{s['img']}" alt="" {load}></picture></div>
+    <div class="slide-content"><div class="inner">
       <span class="eyebrow">{s['eyebrow']}</span>
       <h1 class="display">{s['h1']}</h1>
-      <span class="accent">{s['accent']}</span>
-      <a class="btn btn-light btn-lg" href="{s['cta'][1]}">{s['cta'][0]}</a>
-    </div></div></div>
+      {sub}
+      <div class="hero-actions"><a class="btn btn-primary" href="{s['cta'][1]}">{s['cta'][0]}</a>{cta2}</div>
+    </div></div>
   </div>"""
     dots = "".join(f'<button aria-label="Go to slide {k+1}"{act(k == 0)}></button>' for k in range(len(slides)))
 
     featured = [BY_SLUG[s] for s in ("wetube", "weband-luxury", "wespec", "weband-executive", "weband-magnet", "weband-stylish-ii", "weband-classic", "hexabee-socks")]
     cards = "\n".join(product_card(p) for p in featured)
 
+    tech = feature_grid([
+        ("clock", "20 years of research", "Over 20 years of research, experimentation and technological development."),
+        ("leaf", "Natural minerals", "Materials science, physics and chemistry with carefully selected natural mineral materials."),
+        ("flask", "Proprietary process", "A proprietary process to create specific energy characteristics."),
+        ("range", "12 to 15 cm range", "An effective range of approximately 12 to 15 cm from the material."),
+        ("pulse", "Everyday wellbeing", "Designed to support blood circulation and everyday physical wellbeing, including strength, flexibility and vitality."),
+        ("family", "Three generations", "Suitable for everyday wellness across three generations of the family."),
+    ])
+
     return head("Home", "") + '<body class="has-hero has-preloader">' + PRELOADER + header("", "Home") + f"""
 <section class="hero" aria-roledescription="carousel">
   {slides_html}
-  <div class="hero-nav wrap">
+  <div class="hero-nav">
     <div class="hero-dots">{dots}</div>
     <div class="hero-arrows">
       <button class="hero-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -472,90 +563,78 @@ def page_home():
   </div>
 </section>
 
-
 <section class="section">
   <div class="wrap statement wide reveal">
+    <span class="eyebrow">Our story</span>
     <h2 class="h2">Born from a simple wish to give the gift of better health.</h2>
     <p class="lede">Wellnergie was born from a simple wish to give the gift of better health to the people we love.</p>
-    <p class="lede" style="margin-top:14px">Founded in Singapore in 2019, Wellnergie is a wellness technology company built on over 20 years of research, experimentation and technological development.</p>
-    <p class="lede" style="margin-top:14px">Our journey began with a vision to explore natural therapy through the fusion of carefully selected natural materials and innovative energy based technology, creating thoughtful wellness solutions designed for everyday life.</p>
-    <p class="lede" style="margin-top:14px">At the heart of our work is Wellnergie Wave Technology, our proprietary technology developed to transfer energy waves through our products and support the body's natural wellbeing.</p>
-    <a class="btn" style="margin-top:32px" href="about.html">Our story</a>
+    <p class="lede">Founded in Singapore in 2019, Wellnergie is a wellness technology company built on over 20 years of research, experimentation and technological development.</p>
+    <p class="lede">Our journey began with a vision to explore natural therapy through the fusion of carefully selected natural materials and innovative energy based technology, creating thoughtful wellness solutions designed for everyday life.</p>
+    <p class="lede">At the heart of our work is Wellnergie Wave Technology, our proprietary technology developed to transfer energy waves through our products and support the body's natural wellbeing.</p>
+    <a class="btn btn-solid" style="margin-top:34px" href="about.html">Our story</a>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="scrub" data-scrub>
+  <div class="scrub-card">
+    <div class="scrub-media"><img src="assets/gen/band-pedestal.jpg" alt="WeBand Luxury in blue with a brushed rose gold plate" loading="lazy"></div>
+    <div class="scrub-body">
+      <span class="eyebrow">WeBand Luxury</span>
+      <h2 class="display">Beyond just gold and silver.</h2>
+      <p>Infused with energy through negative ions.</p>
+      <div class="hero-actions"><a class="btn btn-solid" href="product/weband-luxury.html">Buy now</a><a class="btn btn-soft" href="shop.html#weband">Explore</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><div><h2 class="h2">Our Products</h2></div></div>
+    <div class="section-head reveal"><div><span class="eyebrow">Shop</span><h2 class="h2">Our Products</h2></div><a class="link-arrow" href="shop.html">All products {ARROW}</a></div>
     <div class="grid grid-big">{cards}</div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap split reveal">
-    <div class="split-media contain"><img src="{img(BY_SLUG['wetube'], 2)}" alt="WeTube" loading="lazy"></div>
-    <div class="split-body">
-      <span class="eyebrow">WeTube</span>
-      <h2 class="h2">Our flagship, <span class="accent">refined.</span></h2>
-      <p class="lede">Our flagship product, WeTube channels the power of anions to cleanse water, turning it from harmful acidic water to clean, detoxified alkaline water. It is also infused with Wellnergie wave, to reduce discomfort, improve sleep quality, block electromagnetic waves, and more.</p>
-      <a class="btn" href="product/wetube.html">Shop WeTube</a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap split reverse reveal">
-    <div class="split-media"><img src="assets/hero/card-wrist.jpg" alt="WeBand" loading="lazy"></div>
-    <div class="split-body">
-      <span class="eyebrow">WeBand</span>
-      <h2 class="h2">Beyond just gold <span class="accent">and silver.</span></h2>
-      <p class="lede">Beyond just gold and silver, Wellnergie WeBand is wellness &amp; health. Infused with energy through negative ions, the WeBand strengthens blood circulation, eliminating fatigue &amp; improving immunity.</p>
-      <p class="lede">The WeBand can increase strength by up to 35%, and improve endurance by up to 60%, and blocks harmful electromagnetic waves from phones &amp; appliances.</p>
-      <a class="btn" href="shop.html#weband">Shop WeBand</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap wave-callout reveal">
-    <div>
-      <span class="eyebrow" style="color:var(--gold-soft)">Our Technology</span>
-      <h2 class="h2" style="margin:12px 0 18px">How <span class="accent">Wellnergie Wave</span> works.</h2>
+<section class="tech is-dark">
+  <div class="wrap">
+    <div class="tech-head reveal">
+      <span class="eyebrow">Our Technology</span>
+      <h2 class="h2">How Wellnergie Wave works.</h2>
       <p>Wellnergie Wave Technology is designed to enable our products to transfer energy waves toward the body during use.</p>
-      <p style="margin-top:12px">The wave is designed to interact within an effective range of approximately 12 to 15 cm from the material, allowing the product and the body to remain connected without requiring direct contact in every application.</p>
-      <a class="btn-pill light" style="margin-top:28px" href="technology.html">Discover our technology <span>›</span></a>
+      <p>The wave is designed to interact within an effective range of approximately 12 to 15 cm from the material, allowing the product and the body to remain connected without requiring direct contact in every application.</p>
+      <a class="btn btn-primary" style="margin-top:30px" href="technology.html">Discover our technology</a>
     </div>
-    <ul>
-      <li>Over 20 years of research, experimentation and technological development</li>
-      <li>Materials science, physics and chemistry with carefully selected natural mineral materials</li>
-      <li>Proprietary process to create specific energy characteristics</li>
-      <li>Effective range of approximately 12 to 15 cm from the material</li>
-      <li>Designed to support blood circulation and everyday physical wellbeing, including strength, flexibility and vitality</li>
-    </ul>
+    {tech}
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section float-section">
+  <div class="wrap float-wrap" data-float>
+    <span class="float-pic p1" style="--s:.18"><img src="assets/hero/hero-weband.jpg" alt="" loading="lazy" style="object-position:78% 30%"></span>
+    <span class="float-pic p2" style="--s:-.12"><img src="assets/hero/hero-wetube.jpg" alt="" loading="lazy" style="object-position:76% 30%"></span>
+    <span class="float-pic p3" style="--s:.1"><img src="assets/gen/band-pedestal.jpg" alt="" loading="lazy" style="object-position:72% 50%"></span>
+    <span class="float-pic p4" style="--s:-.2"><img src="assets/hero/hero-wespec.jpg" alt="" loading="lazy" style="object-position:80% 30%"></span>
+    <span class="float-pic p5" style="--s:.14"><img src="assets/gen/hero-tube.jpg" alt="" loading="lazy" style="object-position:72% 50%"></span>
+    <div class="statement reveal">
+      <h2 class="h2">One technology. Three generations.<span class="accent">Greatest Gift of Health</span></h2>
+      <p class="lede">Health and wellbeing matter at every age. Wellnergie products are designed to be suitable for everyday wellness across three generations of the family, from younger adults to parents and grandparents.</p>
+      <p class="lede">We believe wellness should be something families can share. Everyone deserves the opportunity to feel their best and enjoy daily life with greater comfort and vitality.</p>
+      <p class="accent-line">To live well, feel well and enjoy more of life together.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section results-block">
   <div class="wrap statement reveal">
     <h2 class="h2">Real results. Experience it.</h2>
-    <a class="btn-pill" style="margin-top:28px" href="testimonials.html">Watch testimonials <span>›</span></a>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap statement wide reveal">
-    <h2 class="h2">One technology. Three generations.<br><span class="accent">Greatest Gift of Health</span></h2>
-    <p class="lede">Health and wellbeing matter at every age. Wellnergie products are designed to be suitable for everyday wellness across three generations of the family, from younger adults to parents and grandparents.</p>
-    <p class="lede" style="margin-top:14px">We believe wellness should be something families can share. Everyone deserves the opportunity to feel their best and enjoy daily life with greater comfort and vitality.</p>
-    <p class="accent-line">To live well, feel well and enjoy more of life together.</p>
+    <a class="btn btn-solid" style="margin-top:8px" href="testimonials.html">Watch testimonials</a>
   </div>
 </section>
 
 <section class="section contact-block">
   <div class="wrap statement reveal">
-    <h2 class="h3 contact-title">Contact Us</h2>
-    <p class="lede" style="margin-inline:auto;text-align:center">For product inquiries, partnership opportunities,<br>or general questions, please contact us using the form below.</p>
-    <a class="btn-pill" style="margin-top:28px" href="contact.html">Contact Us <span>›</span></a>
+    <h2 class="h2">Contact Us</h2>
+    <p class="lede">For product inquiries, partnership opportunities, or general questions, please contact us using the form below.</p>
+    <a class="btn btn-solid" style="margin-top:30px" href="contact.html">Contact Us</a>
   </div>
 </section>
 {LIGHTBOX}
@@ -609,6 +688,7 @@ def page_product(p):
         related += [q for q in PRODUCTS if q["slug"] != p["slug"] and q not in related][:4 - len(related)]
     rel_cards = "\n".join(product_card(q, rel) for q in related)
     buy = f"{WIX}/product-page/{WIX_SLUG[p['slug']]}"
+    closer = feature_grid([(func_icon(f), f, "") for f in p["functions"]], "is-compact")
     cmp_html = f'<s>{money(p["compare"])}</s>' if p.get("compare") else ""
     return head(p["name"], rel, p["short"]) + "<body>" + header(rel, "Shop", light=True) + f"""
 <section class="wrap product-layout">
@@ -648,6 +728,15 @@ def page_product(p):
       <div class="tab-panel" id="t-spec"><table class="spec-table">{specs}</table></div>
       <div class="tab-panel" id="t-faq"><p>Clean with water and let dry naturally. Do not use detergent. See our <a href="{rel}faq.html" style="text-decoration:underline">FAQ</a> for more common queries.</p></div>
     </div>
+  </div>
+</section>
+<section class="tech is-dark closer">
+  <div class="wrap">
+    <div class="tech-head reveal">
+      <span class="eyebrow">A closer look</span>
+      <h2 class="h2">{esc(p['name'])}<span class="accent">Functions</span></h2>
+    </div>
+    {closer}
   </div>
 </section>
 <section class="section">

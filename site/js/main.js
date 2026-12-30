@@ -110,6 +110,7 @@
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
       dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
+      hero.classList.toggle("on-light", slides[i].dataset.theme === "light");   // dots and arrows follow the photo
     }
     function start() { stop(); timer = setInterval(() => go(i + 1), INTERVAL); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
@@ -136,6 +137,45 @@
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
     go(0);
   }
+
+  /* ---------- Scroll-driven pieces ----------
+     [data-scrub]: the card grows and its photo settles as it scrolls into view.
+     [data-float]: photos around a statement drift at different speeds. */
+  (function () {
+    const scrubs = Array.from(document.querySelectorAll("[data-scrub]"));
+    const floats = Array.from(document.querySelectorAll("[data-float]"));
+    if (!scrubs.length && !floats.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const ease = x => 1 - Math.pow(1 - x, 3);
+    let ticking = false;
+    function frame() {
+      ticking = false;
+      const vh = window.innerHeight;
+      const wide = window.innerWidth > 900;
+      scrubs.forEach(sec => {
+        const card = sec.firstElementChild;
+        if (!wide) { card.style.setProperty("--p", 1); return; }
+        const r = sec.getBoundingClientRect();
+        // 0 when the card's top reaches the bottom of the window, 1 once it is nearly centred
+        const p = clamp((vh - r.top) / (vh * 0.85), 0, 1);
+        card.style.setProperty("--p", ease(p).toFixed(4));
+      });
+      floats.forEach(box => {
+        const r = box.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const mid = r.top + r.height / 2 - vh / 2;
+        box.querySelectorAll(".float-pic").forEach(pic => {
+          const speed = parseFloat(pic.style.getPropertyValue("--s")) || 0;
+          pic.style.setProperty("--y", wide ? (mid * speed).toFixed(1) : 0);
+        });
+      });
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    frame();
+  })();
 
   /* ---------- Reveal on scroll ---------- */
   /* Motion setup: mark what animates and in which order */
